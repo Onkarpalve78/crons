@@ -9,6 +9,11 @@ app.use(express.json());
 dotenv.config();
 
 cronF.start();
+
+app.get("/api/keep-alive", (_req, res) => {
+  console.log(`Server alive: ${new Date().toISOString()}`);
+  res.sendStatus(200);
+});
 app.listen(process.env.PORT, () => {
   console.log(`Server is running on port ${process.env.PORT}`);
 });
